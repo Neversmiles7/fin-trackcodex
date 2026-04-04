@@ -118,14 +118,21 @@
   position: relative;
 }
 
+.password-row .input {
+  padding-right: 112px;
+}
+
 .password-toggle {
   position: absolute;
   top: 50%;
-  right: 14px;
+  right: 10px;
   transform: translateY(-50%);
-  min-height: auto;
-  padding: 8px 10px;
+  min-height: 38px;
+  min-width: 88px;
+  padding: 0 12px;
   border-radius: 12px;
+  white-space: nowrap;
+  z-index: 2;
 }
 
 .auth-back {
@@ -135,6 +142,18 @@
   margin-bottom: 24px;
   color: var(--text-soft);
   font-weight: 700;
+}
+
+@media (max-width: 420px) {
+  .password-row .input {
+    padding-right: 98px;
+  }
+
+  .password-toggle {
+    min-width: 76px;
+    padding: 0 10px;
+    font-size: 0.82rem;
+  }
 }
 
 @media (min-width: 1040px) {
