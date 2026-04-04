@@ -145,6 +145,18 @@
   gap: 18px;
 }
 
+.filter-card .field {
+  align-content: start;
+}
+
+.filter-card .input {
+  line-height: 1.2;
+}
+
+.filter-card .field__hint {
+  min-height: 2.6em;
+}
+
 .filter-card__actions {
   display: flex;
   flex-wrap: wrap;
@@ -368,6 +380,10 @@
 @media (max-width: 719px) {
   .header-profile-slot.is-active {
     display: none;
+  }
+
+  .filter-card .field__hint {
+    min-height: 0;
   }
 }
 
