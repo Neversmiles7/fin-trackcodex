@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Финансовый трекер</title>
+  <meta name="description" content="Премиальный финансовый трекер для учёта расходов, доходов, категорий и бюджетов.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="./styles/theme.css">
+  <link rel="stylesheet" href="./styles/base.css">
+  <link rel="stylesheet" href="./styles/components.css">
+  <link rel="stylesheet" href="./styles/landing.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a href="./index.html" class="brand" aria-label="Финансовый трекер">
+          <img class="brand__mark" src="./assets/logo-mark.svg" alt="Логотип Финансовый трекер">
+          <span class="brand__content">
+            <span class="brand__title">Финансовый трекер</span>
+            <span class="brand__text">Премиальный контроль личных финансов</span>
+          </span>
+        </a>
+
+        <div class="header-actions">
+          <a class="button-ghost" href="./login.html">Войти</a>
+          <a class="button" href="./register.html">Зарегистрироваться</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-fade">
+      <section class="landing-hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="section-label">Фаза 1 • фронтенд-основа</span>
+            <h1 class="hero-title">Финансовая ясность, которая ощущается как premium SaaS.</h1>
+            <p class="hero-text">
+              Финансовый трекер помогает вести доходы и расходы, управлять категориями, контролировать бюджеты и принимать решения на основе чистой, наглядной аналитики.
+            </p>
+
+            <div class="hero-actions">
+              <a class="button" href="./register.html">Создать аккаунт</a>
+              <a class="button-secondary" href="./login.html">Открыть вход</a>
+            </div>
+
+            <div class="hero-trust">
+              <span class="badge">Мульти-пользовательская модель</span>
+              <span class="badge">CRUD через localStorage</span>
+              <span class="badge">Готово к подключению backend</span>
+            </div>
+          </div>
+
+          <div class="hero-panel surface-blur">
+            <div class="hero-panel__window">
+              <div class="hero-panel__head">
+                <div class="hero-panel__dots" aria-hidden="true">
+                  <span class="hero-panel__dot"></span>
+                  <span class="hero-panel__dot"></span>
+                  <span class="hero-panel__dot"></span>
+                </div>
+                <span class="hero-panel__title">Обзор кабинета</span>
+              </div>
+
+              <div class="hero-panel__stats">
+                <article class="hero-panel__stat">
+                  <div class="stat-card">
+                    <span class="stat-card__eyebrow">Общий баланс</span>
+                    <strong class="stat-card__value">₽ 248 500</strong>
+                    <span class="stat-card__meta">
+                      <span class="badge badge--success">+12.8%</span>
+                      Стабильный рост свободного остатка
+                    </span>
+                  </div>
+                </article>
+
+                <div class="preview-grid">
+                  <article class="card card--outline preview-card">
+                    <strong class="stats-preview-card__value">₽ 126 000</strong>
+                    <p class="preview-card__text">Доход за месяц с разбором по источникам и динамикой.</p>
+                  </article>
+                  <article class="card card--outline preview-card">
+                    <strong class="stats-preview-card__value">₽ 41 300</strong>
+                    <p class="preview-card__text">Расходы с категоризацией, бюджетами и быстрым редактированием.</p>
+                  </article>
+                </div>
+
+                <article class="hero-panel__stat hero-panel__line-chart">
+                  <div class="inline-meta">
+                    <span class="badge badge--soft">Аналитика в реальном времени</span>
+                    <span>Тренд чистого потока</span>
+                  </div>
+
+                  <svg viewBox="0 0 320 136" role="img" aria-label="График движения средств">
+                    <defs>
+                      <linearGradient id="heroFill" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="rgba(15, 158, 139, 0.28)"/>
+                        <stop offset="100%" stop-color="rgba(15, 158, 139, 0)"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M20 102 C48 98 62 74 90 76 C116 78 126 52 154 48 C182 44 190 62 216 56 C244 50 262 24 300 28" fill="none" stroke="#0F9E8B" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M20 102 C48 98 62 74 90 76 C116 78 126 52 154 48 C182 44 190 62 216 56 C244 50 262 24 300 28 L300 120 L20 120 Z" fill="url(#heroFill)"/>
+                  </svg>
+
+                  <div class="hero-panel__legend">
+                    <span class="badge">Категории</span>
+                    <span class="badge">Бюджеты</span>
+                    <span class="badge">Фильтры по дате</span>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container about-grid">
+          <div class="about-copy">
+            <div class="section-heading">
+              <span class="section-label">О продукте</span>
+              <h2 class="section-title">Единая система для повседневных финансовых решений.</h2>
+              <p class="section-text">
+                Продукт собирает всё важное в одном интерфейсе: транзакции, категории, бюджеты, баланс и визуальную аналитику. Сейчас это production-like frontend foundation с mock data layer, но интерфейсы уже подготовлены для будущего API.
+              </p>
+            </div>
+
+            <div class="about-points">
+              <article class="card card--outline">
+                <div class="metric">
+                  <span class="metric__label">Структура Phase 1</span>
+                  <strong class="metric__value">Auth, Dashboard, CRUD, Filters, Analytics</strong>
+                </div>
+              </article>
+              <article class="card card--outline">
+                <div class="metric">
+                  <span class="metric__label">Архитектурный фокус</span>
+                  <strong class="metric__value">Чистые сервисы, модульный JS и storage schema</strong>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <aside class="about-side">
+            <article class="card about-side__metric">
+              <span class="metric__label">Защищённый кабинет</span>
+              <strong class="about-side__value">Mock auth</strong>
+              <p class="section-text">Сессия сохраняется между обновлениями страницы и контролируется guard-логикой.</p>
+            </article>
+            <article class="card about-side__metric">
+              <span class="metric__label">Масштабирование</span>
+              <strong class="about-side__value">Backend ready</strong>
+              <p class="section-text">Модель данных уже разделена по пользователям, сущностям и сервисным слоям.</p>
+            </article>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-heading">
+            <span class="section-label">Возможности</span>
+            <h2 class="section-title">Основа премиального финансового кабинета.</h2>
+            <p class="section-text">Каждый сценарий собран как цельный пользовательский поток, а не как набор случайных экранов.</p>
+          </div>
+
+          <div class="feature-grid">
+            <article class="card feature-card">
+              <span class="feature-card__icon">01</span>
+              <div class="flow-space">
+                <h3 class="feature-card__title">Учёт доходов и расходов</h3>
+                <p class="feature-card__text">Полный CRUD для транзакций с датой, категорией, типом, описанием и удобным редактированием.</p>
+              </div>
+            </article>
+            <article class="card feature-card">
+              <span class="feature-card__icon">02</span>
+              <div class="flow-space">
+                <h3 class="feature-card__title">Гибкие категории</h3>
+                <p class="feature-card__text">Базовый набор категорий создаётся автоматически, а пользователь может расширять и настраивать его под себя.</p>
+              </div>
+            </article>
+            <article class="card feature-card">
+              <span class="feature-card__icon">03</span>
+              <div class="flow-space">
+                <h3 class="feature-card__title">Бюджеты по категориям</h3>
+                <p class="feature-card__text">Ограничения на месяц, индикаторы прогресса и контроль перерасхода внутри одного экрана.</p>
+              </div>
+            </article>
+            <article class="card feature-card">
+              <span class="feature-card__icon">04</span>
+              <div class="flow-space">
+                <h3 class="feature-card__title">Аналитика и фильтры</h3>
+                <p class="feature-card__text">Сводки, donut, bar и line charts, фильтр по месяцу и диапазону дат, реактивные карточки метрик.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-heading">
+            <span class="section-label">Как это работает</span>
+            <h2 class="section-title">От регистрации до ежедневного финансового контроля.</h2>
+          </div>
+
+          <div class="steps-grid">
+            <article class="card step-card">
+              <span class="step-card__index">1</span>
+              <div class="flow-space">
+                <h3 class="step-card__title">Создайте аккаунт</h3>
+                <p class="step-card__text">Регистрация создаёт пользователя, базовые категории и активную mock-сессию.</p>
+              </div>
+            </article>
+            <article class="card step-card">
+              <span class="step-card__index">2</span>
+              <div class="flow-space">
+                <h3 class="step-card__title">Настройте структуру</h3>
+                <p class="step-card__text">Добавьте собственные категории, лимиты и месячные бюджеты под ваш стиль расходов.</p>
+              </div>
+            </article>
+            <article class="card step-card">
+              <span class="step-card__index">3</span>
+              <div class="flow-space">
+                <h3 class="step-card__title">Вносите транзакции</h3>
+                <p class="step-card__text">Доходы и расходы сразу попадают в сводки, списки и аналитические виджеты.</p>
+              </div>
+            </article>
+            <article class="card step-card">
+              <span class="step-card__index">4</span>
+              <div class="flow-space">
+                <h3 class="step-card__title">Принимайте решения по данным</h3>
+                <p class="step-card__text">Фильтруйте период, отслеживайте перекосы по категориям и держите бюджеты под контролем.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="section-heading">
+            <span class="section-label">Предпросмотр метрик</span>
+            <h2 class="section-title">Так выглядит финансовая картина до погружения в детали.</h2>
+          </div>
+
+          <div class="stats-preview-grid">
+            <article class="card stats-preview-card">
+              <span class="stats-preview-card__title">Общий баланс</span>
+              <strong class="stats-preview-card__value">₽ 248 500</strong>
+              <p class="stats-preview-card__text">Чистый остаток с учётом выбранного периода.</p>
+            </article>
+            <article class="card stats-preview-card">
+              <span class="stats-preview-card__title">Доходы</span>
+              <strong class="stats-preview-card__value">₽ 126 000</strong>
+              <p class="stats-preview-card__text">Отслеживание поступлений по всем источникам.</p>
+            </article>
+            <article class="card stats-preview-card">
+              <span class="stats-preview-card__title">Расходы</span>
+              <strong class="stats-preview-card__value">₽ 41 300</strong>
+              <p class="stats-preview-card__text">Разбивка по категориям, лимитам и динамике.</p>
+            </article>
+            <article class="card stats-preview-card">
+              <span class="stats-preview-card__title">Категории</span>
+              <strong class="stats-preview-card__value">7</strong>
+              <p class="stats-preview-card__text">Стартовый каталог категорий уже доступен после регистрации.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <div class="brand">
+          <img class="brand__mark" src="./assets/logo-mark.svg" alt="Логотип Финансовый трекер">
+          <span class="brand__content">
+            <span class="brand__title">Финансовый трекер</span>
+            <span class="brand__text">Phase 1 frontend foundation</span>
+          </span>
+        </div>
+        <p>Премиальный интерфейс для учёта доходов, расходов, бюджетов и аналитики.</p>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast-root" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./scripts/core/app.js"></script>
+  <script src="./scripts/core/utils.js"></script>
+  <script src="./scripts/core/storage.js"></script>
+  <script src="./scripts/core/ui.js"></script>
+  <script src="./scripts/services/auth.service.js"></script>
+  <script src="./scripts/pages/landing.js"></script>
+</body>
+</html>

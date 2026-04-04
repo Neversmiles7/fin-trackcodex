@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кабинет • Финансовый трекер</title>
+  <meta name="description" content="Dashboard Финансового трекера">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="./styles/theme.css">
+  <link rel="stylesheet" href="./styles/base.css">
+  <link rel="stylesheet" href="./styles/components.css">
+  <link rel="stylesheet" href="./styles/dashboard.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="container site-header__inner">
+        <a href="./dashboard.html" class="brand" aria-label="Финансовый трекер">
+          <img class="brand__mark" src="./assets/logo-mark.svg" alt="Логотип Финансовый трекер">
+          <span class="brand__content">
+            <span class="brand__title">Финансовый трекер</span>
+            <span class="brand__text">Защищённый кабинет пользователя</span>
+          </span>
+        </a>
+
+        <div class="header-actions">
+          <button class="button-danger" type="button" id="logout-button">Выйти</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container dashboard-shell page-fade">
+      <section class="dashboard-topbar">
+        <div class="dashboard-topbar__left">
+          <span class="section-label">Dashboard</span>
+          <h1 class="dashboard-topbar__title">Финансовая картина за выбранный период</h1>
+          <p class="dashboard-topbar__text">
+            Управляйте доходами, расходами, категориями и бюджетами из одного связного интерфейса.
+          </p>
+        </div>
+
+        <div class="dashboard-topbar__right">
+          <div class="profile-card" id="profile-card">
+            <div class="profile-card__avatar" id="profile-avatar">П</div>
+            <div class="profile-card__content">
+              <strong class="profile-card__name" id="profile-name">Пользователь</strong>
+              <span class="profile-card__email" id="profile-email">email@example.com</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="dashboard-grid">
+        <section class="summary-grid" id="summary-cards">
+          <article class="skeleton-card">
+            <div class="skeleton skeleton-line skeleton-line--sm"></div>
+            <div class="skeleton skeleton-line skeleton-line--lg" style="margin-top: 20px; width: 72%;"></div>
+            <div class="skeleton skeleton-line" style="margin-top: 16px; width: 56%;"></div>
+          </article>
+          <article class="skeleton-card">
+            <div class="skeleton skeleton-line skeleton-line--sm"></div>
+            <div class="skeleton skeleton-line skeleton-line--lg" style="margin-top: 20px; width: 68%;"></div>
+            <div class="skeleton skeleton-line" style="margin-top: 16px; width: 46%;"></div>
+          </article>
+          <article class="skeleton-card">
+            <div class="skeleton skeleton-line skeleton-line--sm"></div>
+            <div class="skeleton skeleton-line skeleton-line--lg" style="margin-top: 20px; width: 64%;"></div>
+            <div class="skeleton skeleton-line" style="margin-top: 16px; width: 52%;"></div>
+          </article>
+          <article class="skeleton-card">
+            <div class="skeleton skeleton-line skeleton-line--sm"></div>
+            <div class="skeleton skeleton-line skeleton-line--lg" style="margin-top: 20px; width: 58%;"></div>
+            <div class="skeleton skeleton-line" style="margin-top: 16px; width: 60%;"></div>
+          </article>
+        </section>
+
+        <section class="dashboard-row">
+          <article class="card filter-card">
+            <div class="dashboard-section__head">
+              <div class="dashboard-section__copy">
+                <h2 class="dashboard-section__title">Фильтры и действия</h2>
+                <p class="dashboard-section__text">Уточняйте период и быстро добавляйте новые записи.</p>
+              </div>
+              <button class="button" type="button" id="add-transaction-button">Добавить транзакцию</button>
+            </div>
+
+            <form id="filters-form" class="form-grid" novalidate>
+              <div class="field-row">
+                <div class="field">
+                  <label for="filter-month">Месяц</label>
+                  <input class="input" id="filter-month" name="month" type="month">
+                  <p class="field__hint">Сводка, графики и бюджеты синхронизируются с выбранным месяцем.</p>
+                </div>
+                <div class="field">
+                  <label for="filter-date-from">Дата от</label>
+                  <input class="input" id="filter-date-from" name="dateFrom" type="date">
+                  <p class="field__hint">Дополнительное уточнение диапазона.</p>
+                </div>
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="filter-date-to">Дата до</label>
+                  <input class="input" id="filter-date-to" name="dateTo" type="date">
+                  <p class="field__hint">Можно использовать вместе с фильтром месяца.</p>
+                </div>
+                <div class="field">
+                  <label for="filter-search">Поиск по транзакциям</label>
+                  <input class="input" id="filter-search" name="search" type="search" placeholder="Название, описание или категория">
+                  <p class="field__hint">Фильтрация списка без потери общей аналитики.</p>
+                </div>
+              </div>
+
+              <div class="filter-card__actions">
+                <button class="button-secondary" type="submit">Применить фильтры</button>
+                <button class="button-ghost" type="button" id="reset-filters-button">Сбросить</button>
+              </div>
+            </form>
+          </article>
+
+          <article class="card" id="spotlight-card">
+            <div class="dashboard-section__head">
+              <div class="dashboard-section__copy">
+                <h2 class="dashboard-section__title">Финансовый фокус</h2>
+                <p class="dashboard-section__text">Краткий разбор текущей ситуации по данным выбранного периода.</p>
+              </div>
+            </div>
+
+            <div id="spotlight-content">
+              <article class="empty-state">
+                <div class="empty-state__icon">∞</div>
+                <div class="flow-space">
+                  <h3 class="empty-state__title">Добавьте первые транзакции</h3>
+                  <p class="empty-state__text">После первых записей здесь появятся ключевые выводы по структуре расходов и загрузке бюджетов.</p>
+                </div>
+              </article>
+            </div>
+          </article>
+        </section>
+
+        <section class="chart-grid">
+          <article class="card chart-card">
+            <div class="card__head">
+              <div>
+                <h2 class="card__title">Расходы по категориям</h2>
+                <p class="card__subtitle">Donut chart по структуре расходов за выбранный период.</p>
+              </div>
+            </div>
+            <div class="chart-box" id="donut-chart-box"></div>
+          </article>
+
+          <article class="card chart-card">
+            <div class="card__head">
+              <div>
+                <h2 class="card__title">Доход vs расход</h2>
+                <p class="card__subtitle">Сравнение ключевых потоков в пределах активного фильтра.</p>
+              </div>
+            </div>
+            <div class="chart-box" id="bar-chart-box"></div>
+          </article>
+
+          <article class="card chart-card">
+            <div class="card__head">
+              <div>
+                <h2 class="card__title">Динамика потока</h2>
+                <p class="card__subtitle">Линейный график по дням выбранного периода.</p>
+              </div>
+            </div>
+            <div class="chart-box" id="line-chart-box"></div>
+          </article>
+        </section>
+
+        <section class="card">
+          <div class="dashboard-section__head">
+            <div class="dashboard-section__copy">
+              <h2 class="dashboard-section__title">Транзакции</h2>
+              <p class="dashboard-section__text">Полный список с редактированием, удалением и реакцией на фильтры.</p>
+            </div>
+            <button class="button-secondary" type="button" id="create-transaction-secondary">Новая транзакция</button>
+          </div>
+
+          <div class="dashboard-desktop-table" id="transactions-table"></div>
+          <div class="dashboard-mobile-table" id="transactions-mobile-list"></div>
+        </section>
+
+        <section class="management-grid">
+          <article class="card">
+            <div class="dashboard-section__head">
+              <div class="dashboard-section__copy">
+                <h2 class="dashboard-section__title">Категории</h2>
+                <p class="dashboard-section__text">Управляйте стандартными и пользовательскими категориями.</p>
+              </div>
+              <button class="button-secondary" type="button" id="add-category-button">Добавить категорию</button>
+            </div>
+
+            <div class="categories-grid" id="categories-list"></div>
+          </article>
+
+          <article class="card">
+            <div class="dashboard-section__head">
+              <div class="dashboard-section__copy">
+                <h2 class="dashboard-section__title">Бюджеты</h2>
+                <p class="dashboard-section__text">Лимиты по категориям на выбранный месяц с контролем выполнения.</p>
+              </div>
+              <button class="button-secondary" type="button" id="add-budget-button">Добавить бюджет</button>
+            </div>
+
+            <div class="budgets-grid" id="budgets-list"></div>
+          </article>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div id="modal-root" class="modal-root" aria-hidden="true"></div>
+  <div id="toast-root" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./scripts/core/app.js"></script>
+  <script src="./scripts/core/utils.js"></script>
+  <script src="./scripts/core/storage.js"></script>
+  <script src="./scripts/core/validators.js"></script>
+  <script src="./scripts/core/ui.js"></script>
+  <script src="./scripts/core/charts.js"></script>
+  <script src="./scripts/services/auth.service.js"></script>
+  <script src="./scripts/services/category.service.js"></script>
+  <script src="./scripts/services/transaction.service.js"></script>
+  <script src="./scripts/services/budget.service.js"></script>
+  <script src="./scripts/services/analytics.service.js"></script>
+  <script src="./scripts/pages/dashboard.renderers.js"></script>
+  <script src="./scripts/pages/dashboard.modals.js"></script>
+  <script src="./scripts/pages/dashboard.js"></script>
+</body>
+</html>

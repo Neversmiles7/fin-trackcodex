@@ -1,0 +1,54 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap");
+
+:root {
+  color-scheme: light;
+  --font-body: "Manrope", "Segoe UI", sans-serif;
+  --font-display: "Space Grotesk", "Manrope", sans-serif;
+
+  --bg: #f4f7fb;
+  --bg-alt: #ebf1f8;
+  --surface: rgba(255, 255, 255, 0.82);
+  --surface-strong: #ffffff;
+  --surface-tint: rgba(18, 137, 123, 0.08);
+  --surface-muted: #eef3f9;
+  --surface-dark: #0f1b2d;
+  --line: rgba(27, 42, 69, 0.1);
+  --line-strong: rgba(27, 42, 69, 0.16);
+  --text: #101828;
+  --text-soft: #4c5b70;
+  --text-faint: #75839b;
+  --primary: #0f9e8b;
+  --primary-strong: #0b7f72;
+  --primary-soft: rgba(15, 158, 139, 0.14);
+  --secondary: #1d4ed8;
+  --secondary-soft: rgba(29, 78, 216, 0.12);
+  --danger: #d6455f;
+  --danger-soft: rgba(214, 69, 95, 0.12);
+  --warning: #eb9a14;
+  --warning-soft: rgba(235, 154, 20, 0.14);
+  --success: #169b69;
+  --success-soft: rgba(22, 155, 105, 0.12);
+
+  --radius-xs: 12px;
+  --radius-sm: 18px;
+  --radius-md: 24px;
+  --radius-lg: 32px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 10px 24px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 16px 48px rgba(15, 23, 42, 0.09);
+  --shadow-lg: 0 28px 80px rgba(12, 18, 34, 0.12);
+
+  --container: min(1180px, calc(100vw - 32px));
+  --section-space: clamp(72px, 8vw, 112px);
+  --ease: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  --grid-pattern:
+    linear-gradient(90deg, rgba(20, 34, 56, 0.05) 1px, transparent 1px),
+    linear-gradient(rgba(20, 34, 56, 0.05) 1px, transparent 1px);
+}
+
+@media (min-width: 720px) {
+  :root {
+    --container: min(1240px, calc(100vw - 56px));
+  }
+}
