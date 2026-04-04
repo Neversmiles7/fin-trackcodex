@@ -3,6 +3,7 @@
   const utils = App.core.utils;
 
   let activeEscapeHandler = null;
+  let modalOpenFrameLock = false;
 
   function ensureToastRoot() {
     let root = document.getElementById("toast-root");
@@ -120,12 +121,19 @@
     return root;
   }
 
+  function releaseModalLock() {
+    window.requestAnimationFrame(function clearModalLock() {
+      modalOpenFrameLock = false;
+    });
+  }
+
   function closeModal() {
     const root = ensureModalRoot();
     root.classList.remove("is-open");
     root.setAttribute("aria-hidden", "true");
     root.innerHTML = "";
     document.body.style.overflow = "";
+    modalOpenFrameLock = false;
 
     if (activeEscapeHandler) {
       document.removeEventListener("keydown", activeEscapeHandler);
@@ -143,6 +151,13 @@
     }, options || {});
 
     const root = ensureModalRoot();
+    const isAlreadyOpen = root.classList.contains("is-open");
+
+    if (modalOpenFrameLock && isAlreadyOpen) {
+      return root;
+    }
+
+    modalOpenFrameLock = true;
     const panelClass = settings.narrow ? "modal-panel modal-panel--narrow" : "modal-panel";
 
     root.innerHTML = [
@@ -157,9 +172,16 @@
       "</div>"
     ].join("");
 
-    root.classList.add("is-open");
-    root.setAttribute("aria-hidden", "false");
-    document.body.style.overflow = "hidden";
+    if (activeEscapeHandler) {
+      document.removeEventListener("keydown", activeEscapeHandler);
+      activeEscapeHandler = null;
+    }
+
+    if (!isAlreadyOpen) {
+      root.classList.add("is-open");
+      root.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    }
 
     root.querySelectorAll("[data-modal-close]").forEach(function bindClose(element) {
       element.addEventListener("click", closeModal);
@@ -178,6 +200,7 @@
     }
 
     bindPasswordToggles(root);
+    releaseModalLock();
     return root;
   }
 
