@@ -142,7 +142,8 @@
     grid-template-columns: minmax(380px, 42vw) minmax(0, 1fr);
   }
 
-  .auth-aside {
+  .auth-aside,
+  .auth-aside[hidden] {
     display: block;
   }
 
