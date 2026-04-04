@@ -145,22 +145,42 @@
   gap: 18px;
 }
 
+.filter-card .form-grid {
+  gap: 20px;
+}
+
+.filter-card .field-row {
+  gap: 20px;
+  align-items: start;
+}
+
 .filter-card .field {
   align-content: start;
+  grid-template-rows: minmax(22px, auto) minmax(54px, auto) minmax(2.6em, auto);
+}
+
+.filter-card .field label {
+  display: flex;
+  align-items: flex-end;
+  min-height: 22px;
 }
 
 .filter-card .input {
+  min-height: 54px;
   line-height: 1.2;
 }
 
 .filter-card .field__hint {
   min-height: 2.6em;
+  max-width: 36ch;
 }
 
 .filter-card__actions {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+  align-items: center;
+  padding-top: 2px;
 }
 
 .chart-card {
@@ -382,8 +402,13 @@
     display: none;
   }
 
+  .filter-card .field {
+    grid-template-rows: auto minmax(54px, auto) auto;
+  }
+
   .filter-card .field__hint {
     min-height: 0;
+    max-width: none;
   }
 }
 
